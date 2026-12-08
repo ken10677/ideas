@@ -112,6 +112,16 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; c
 .lines3 li em { font-family: var(--voice); font-stretch: normal; font-weight: 400; font-size: 15px; color: var(--ink); }
 .lines3 li.grey, .lines3 li.grey em { color: var(--smoke); }
 .home h3 { margin: 0 0 16px; font-weight: 600; font-size: 31px; line-height: 1; }
+.machine { margin: 0 0 40px; }
+.machine > .voice { margin: 0 0 18px; font-size: 18px; line-height: 1.45; }
+.prompt { margin: 0 0 22px; padding: 16px 16px 16px; border: 1px solid var(--dim); }
+.prompt p {
+  margin: 0 0 16px; font-weight: 400; font-size: 17.5px; line-height: 1.4; letter-spacing: .01em; color: var(--ink);
+  overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; cursor: text;
+}
+.prompt p::selection { background: var(--ember); color: var(--bg); }
+.prompt .quiet { min-width: 112px; border-color: var(--ink); }
+.machine .fine { margin: 0; color: var(--smoke); font-size: 15.5px; line-height: 1.36; font-weight: 400; }
 .facts { margin: 0; padding: 0; }
 .facts dt { margin: 18px 0 4px; font-weight: 600; font-size: 17px; color: var(--ink); }
 .facts dd { margin: 0 0 8px; color: var(--smoke); font-size: 15.5px; line-height: 1.36; font-weight: 400; }

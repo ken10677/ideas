@@ -13,6 +13,9 @@ window.IDEAS_CONFIG = {
   /* true shows the optional "what does a machine predict" box under step 3. */
   ASK_ENABLED: false,
 
+  /* true shows "Try it on a machine" in the take-home section; false leaves it out of the page entirely. */
+  AI_HOME: true,
+
   /* The take-home section opens by itself at this moment (10:57 AM Eastern, Dec 8 2026). */
   UNLOCK_AT: "2026-12-08T10:57:00-05:00"
 };

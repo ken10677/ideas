@@ -259,6 +259,48 @@
     });
   });
 
+  /* ---------- try it on a machine ----------
+     Shown only when AI_HOME is true in config.js; otherwise taken out of the page.
+     Nothing here is sent anywhere: the button only copies the text to this device's clipboard. */
+
+  (function () {
+    try {
+      var box = document.getElementById("machine");
+      if (!box) return;
+      if (I.config.AI_HOME !== true) { box.parentNode.removeChild(box); return; }
+      box.hidden = false;
+      var btn = document.getElementById("machine-copy"), src = document.getElementById("machine-prompt");
+      if (!btn || !src) return;
+      var label = btn.textContent, timer = null;
+      var say = function (word) {
+        btn.textContent = word;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () { btn.textContent = label; timer = null; }, 2000);
+      };
+      /* The fallback: select the text, and copy it if the browser allows. If it does not,
+         the text stays selected so the phone's own Copy can take it. */
+      var oldWay = function () {
+        var ok = false;
+        try {
+          var r = document.createRange(); r.selectNodeContents(src);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          ok = document.execCommand("copy") === true;
+        } catch (e) { ok = false; }
+        say(ok ? "Copied" : "Selected");
+      };
+      btn.addEventListener("click", function () {
+        var text = src.textContent.replace(/\s+/g, " ").trim();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { say("Copied"); }, oldWay);
+            return;
+          }
+        } catch (e) { /* fall through */ }
+        oldWay();
+      });
+    } catch (e) { /* the rest of the page does not depend on this block */ }
+  })();
+
   /* ---------- start ---------- */
 
   if (I.config.ASK_ENABLED === true || (I.qs.get("ask") === "1")) {
