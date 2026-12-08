@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://ntfy.sh https://relay.invalid http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="color-scheme" content="dark">
+<title>Where do ideas come from?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="phone">
+<main>
+  <img class="tones" src="assets/tones.jpg" alt="" width="900" height="300">
+  <header>
+    <h1>Where do ideas come from?</h1>
+    <p class="voice">Anyone may skip any of this. No names are collected.</p>
+  </header>
+
+  <section class="step" id="step-c0">
+    <h2><span class="num">1</span><span>At the start: how confident are you, right now, that you can come up with creative ideas?</span></h2>
+    <div class="row n7" role="radiogroup" aria-label="Confidence at the start, 1 to 7" data-field="n">
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="1">1</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="2">2</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="3">3</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="4">4</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="5">5</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="6">6</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="7">7</button>
+    </div>
+    <div class="ends"><span>not at all</span><span>very</span></div>
+    <div class="act"><button class="send" type="button" disabled>Send</button><span class="status" role="status"></span></div>
+  </section>
+
+  <section class="step" id="step-heard">
+    <h2><span class="num">2</span><span>What did you hear?</span></h2>
+    <input class="line" type="text" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="One line is plenty." aria-label="What did you hear?" data-field="t">
+    <div class="act"><button class="send" type="button" disabled>Send</button><span class="status" role="status"></span></div>
+  </section>
+
+  <section class="step" id="step-pred">
+    <h2><span class="num">3</span><span>Our prediction: out of six</span></h2>
+    <p class="label">Team</p>
+    <div class="row n4" role="radiogroup" aria-label="Team" data-field="team">
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="A">A</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="B">B</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="C">C</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="D">D</button>
+    </div>
+    <p class="label">Out of six, we predict</p>
+    <div class="row n7" role="radiogroup" aria-label="Prediction, 0 to 6" data-field="n">
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="0">0</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="1">1</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="2">2</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="3">3</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="4">4</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="5">5</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="6">6</button>
+    </div>
+    <div class="act"><button class="send" type="button" disabled>Send</button><span class="status" role="status"></span></div>
+
+    <div class="ask" id="step-ask" hidden>
+      <p>Curious what a machine predicts for your strip? Describe it in one sentence.</p>
+      <input class="line" type="text" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Our strip has" aria-label="Describe your strip in one sentence" data-field="t">
+      <div class="act"><button class="send" type="button" disabled>Ask</button><span class="status" role="status"></span></div>
+      <div class="answer" id="ai-answer" hidden>
+        <p class="label">The machine predicts</p>
+        <div class="big"><span id="ai-n"></span><small>out of six</small></div>
+        <p class="voice" id="ai-t"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="step-score">
+    <h2><span class="num">4</span><span>Our score: out of six</span></h2>
+    <p class="label">Team</p>
+    <div class="row n4" role="radiogroup" aria-label="Team" data-field="team">
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="A">A</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="B">B</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="C">C</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="D">D</button>
+    </div>
+    <p class="label">Out of six, we got</p>
+    <div class="row n7" role="radiogroup" aria-label="Score, 0 to 6" data-field="n">
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="0">0</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="1">1</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="2">2</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="3">3</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="4">4</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="5">5</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="6">6</button>
+    </div>
+    <div class="act"><button class="send" type="button" disabled>Send</button><span class="status" role="status"></span></div>
+  </section>
+
+  <section class="step" id="step-end">
+    <h2><span class="num">5</span><span>At the end: how confident are you, right now, that you can come up with creative ideas?</span></h2>
+    <div class="row n7" role="radiogroup" aria-label="Confidence at the end, 1 to 7" data-field="n">
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="1">1</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="2">2</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="3">3</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="4">4</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="5">5</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="6">6</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="7">7</button>
+    </div>
+    <div class="ends"><span>not at all</span><span>very</span></div>
+    <h3>My own best idea this morning came from</h3>
+    <div class="col" role="radiogroup" aria-label="Where my best idea came from" data-field="src">
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="above">Above my halfway mark</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="below">Below my halfway mark</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="like">The what-it's-like list</button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-v="mate">Something a teammate said</button>
+    </div>
+    <div class="act"><button class="send" type="button" disabled>Send</button><span class="status" role="status"></span></div>
+  </section>
+
+  <div class="later" id="later">
+    <p class="voice">There is a little more here when class ends.</p>
+    <button class="quiet" type="button" id="look">Look now</button>
+  </div>
+
+  <section class="home" id="home" hidden>
+    <h2>Take it home</h2>
+    <button class="play" type="button" data-src="assets/a.mp3"><i></i><span>The sound</span></button>
+    <button class="play" type="button" data-src="assets/b.mp3"><i></i><span>The original recording</span></button>
+    <p class="note voice" id="play-note" role="status"></p>
+    <p class="try voice">Try it on someone tonight: the sound, the recording, then the sound again.</p>
+    <ol class="lines3">
+      <li><b>1</b><span>Set the table.</span><em class="voice">You do this.</em></li>
+      <li class="grey"><b>2</b><span>An idea arrives.</span><em class="voice">You don't.</em></li>
+      <li><b>3</b><span>Check it.</span><em class="voice">You do this.</em></li>
+    </ol>
+    <h3>Where the facts come from</h3>
+    <dl class="facts">
+      <dt>What do you hear?</dt>
+      <dd>Remez, Rubin, Pisoni &amp; Carrell (1981). Speech perception without traditional speech cues. Science, 212, 947–950.</dd>
+      <dt>Write alone before you talk.</dt>
+      <dd>Diehl &amp; Stroebe (1987). Productivity loss in brainstorming groups: Toward the solution of a riddle. Journal of Personality and Social Psychology, 53, 497–509.</dd>
+      <dt>Keep going past your first ideas.</dt>
+      <dd>Beaty &amp; Silvia (2012). Why do ideas get more creative across time? Psychology of Aesthetics, Creativity, and the Arts, 6, 309–319.</dd>
+      <dd>Lucas &amp; Nordgren (2020). The creative cliff illusion. Proceedings of the National Academy of Sciences, 117, 19830–19836.</dd>
+      <dt>Describe it by shape and material.</dt>
+      <dd>McCaffrey (2012). Innovation relies on the obscure. Psychological Science, 23, 215–218. One small study.</dd>
+      <dt>Trust the result more than the guess.</dt>
+      <dd>Rietzschel, Nijstad &amp; Stroebe (2010). The selection of creative ideas after individual idea generation. British Journal of Psychology, 101, 47–68.</dd>
+      <dd>Berg (2016). Balancing on the creative highwire: Forecasting the success of novel ideas in organizations. Administrative Science Quarterly, 61, 433–468.</dd>
+      <dt>The arrow has a patent.</dt>
+      <dd>US Patent 4,385,586, “Escape/rescue system”, granted 1983, expired 2001.</dd>
+      <dd>Fire Engineering, “Reading the Brass.”</dd>
+    </dl>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="phone.js"></script>
+</body>
+</html>
